@@ -2,7 +2,12 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://maco165.github.io/rust-patch-notes/en/feed.xml</id><title>Rust Analysis</title>
   <link href="https://maco165.github.io/rust-patch-notes/en/"/><link rel="self" href="https://maco165.github.io/rust-patch-notes/en/feed.xml"/>
-  <updated>2026-11-15T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <updated>2026-12-04T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <entry>
+    <id>https://maco165.github.io/rust-patch-notes/en/index.html</id><title>Rust 2026-12 update: Skin Deep</title><link href="https://maco165.github.io/rust-patch-notes/en/index.html"/>
+    <published>2026-12-04T00:00:00Z</published><updated>2026-12-04T00:00:00Z</updated>
+    <summary>The Skin Deep update of the game Rust (2026-12): its 109 changes in numbers, key points and genres, and the item setting differences.</summary>
+  </entry>
   <entry>
     <id>https://maco165.github.io/rust-patch-notes/en/columns/buff-ranking.html</id><title>Best teas and pies: Milky for one cup</title><link href="https://maco165.github.io/rust-patch-notes/en/columns/buff-ranking.html"/>
     <published>2026-11-15T00:00:00Z</published><updated>2026-11-15T00:00:00Z</updated>
@@ -27,10 +32,5 @@
     <id>https://maco165.github.io/rust-patch-notes/en/columns/card-games.html</id><title>Can you beat blackjack and poker by counting cards?</title><link href="https://maco165.github.io/rust-patch-notes/en/columns/card-games.html"/>
     <published>2026-11-12T00:00:00Z</published><updated>2026-11-12T00:00:00Z</updated>
     <summary>From the server code, the blackjack deck is rebuilt and reshuffled every round, so counting cards gives no edge. The house edge is about 0.8%.</summary>
-  </entry>
-  <entry>
-    <id>https://maco165.github.io/rust-patch-notes/en/index.html</id><title>Rust 2026-11 update: Printed and Polished</title><link href="https://maco165.github.io/rust-patch-notes/en/index.html"/>
-    <published>2026-11-05T00:00:00Z</published><updated>2026-11-05T00:00:00Z</updated>
-    <summary>The Printed and Polished update of the game Rust (2026-11): its 215 changes in numbers, key points and genres, and the item setting differences.</summary>
   </entry>
 </feed>

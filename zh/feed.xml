@@ -2,7 +2,12 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hans">
   <id>https://maco165.github.io/rust-patch-notes/zh/feed.xml</id><title>Rust Analysis</title>
   <link href="https://maco165.github.io/rust-patch-notes/zh/"/><link rel="self" href="https://maco165.github.io/rust-patch-notes/zh/feed.xml"/>
-  <updated>2026-11-15T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <updated>2026-12-04T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <entry>
+    <id>https://maco165.github.io/rust-patch-notes/zh/index.html</id><title>Rust 2026 年 12 月更新“Skin Deep”汇总</title><link href="https://maco165.github.io/rust-patch-notes/zh/index.html"/>
+    <published>2026-12-04T00:00:00Z</published><updated>2026-12-04T00:00:00Z</updated>
+    <summary>游戏 Rust 2026 年 12 月的更新“Skin Deep”共有 109 项变更。本页汇总变更数量、要点、各类别的变更数以及物品设置的差异。</summary>
+  </entry>
   <entry>
     <id>https://maco165.github.io/rust-patch-notes/zh/columns/buff-ranking.html</id><title>茶与派的最强组合：只喝一杯选 Milky，续喝就配 Bear Pie</title><link href="https://maco165.github.io/rust-patch-notes/zh/columns/buff-ranking.html"/>
     <published>2026-11-15T00:00:00Z</published><updated>2026-11-15T00:00:00Z</updated>
@@ -27,10 +32,5 @@
     <id>https://maco165.github.io/rust-patch-notes/zh/columns/card-games.html</id><title>21 点和扑克，靠算牌能赢吗？</title><link href="https://maco165.github.io/rust-patch-notes/zh/columns/card-games.html"/>
     <published>2026-11-12T00:00:00Z</published><updated>2026-11-12T00:00:00Z</updated>
     <summary>根据阅读服务器代码的结果，检验 21 点机台和牌桌。牌堆每局都会重新生成，算牌不会带来任何优势。庄家优势约为 0.8%。</summary>
-  </entry>
-  <entry>
-    <id>https://maco165.github.io/rust-patch-notes/zh/index.html</id><title>Rust 2026 年 11 月更新“Printed and Polished”汇总</title><link href="https://maco165.github.io/rust-patch-notes/zh/index.html"/>
-    <published>2026-11-05T00:00:00Z</published><updated>2026-11-05T00:00:00Z</updated>
-    <summary>游戏 Rust 2026 年 11 月的更新“Printed and Polished”共有 215 项变更。本页汇总变更数量、要点、各类别的变更数以及物品设置的差异。</summary>
   </entry>
 </feed>
