@@ -2,7 +2,12 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ru">
   <id>https://maco165.github.io/rust-patch-notes/ru/feed.xml</id><title>Rust Analysis</title>
   <link href="https://maco165.github.io/rust-patch-notes/ru/"/><link rel="self" href="https://maco165.github.io/rust-patch-notes/ru/feed.xml"/>
-  <updated>2026-11-15T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <updated>2026-12-04T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <entry>
+    <id>https://maco165.github.io/rust-patch-notes/ru/index.html</id><title>Обновление Rust 12.2026: Skin Deep</title><link href="https://maco165.github.io/rust-patch-notes/ru/index.html"/>
+    <published>2026-12-04T00:00:00Z</published><updated>2026-12-04T00:00:00Z</updated>
+    <summary>Обновление Rust «Skin Deep» (12.2026): 109 изменений — их число, главное, категории и различия настроек предметов.</summary>
+  </entry>
   <entry>
     <id>https://maco165.github.io/rust-patch-notes/ru/columns/buff-ranking.html</id><title>Чай и пироги: 1 чашка — Milky, повторы — с Bear Pie</title><link href="https://maco165.github.io/rust-patch-notes/ru/columns/buff-ranking.html"/>
     <published>2026-11-15T00:00:00Z</published><updated>2026-11-15T00:00:00Z</updated>
@@ -27,10 +32,5 @@
     <id>https://maco165.github.io/rust-patch-notes/ru/columns/card-games.html</id><title>Можно ли обыграть блэкджек и покер подсчётом карт?</title><link href="https://maco165.github.io/rust-patch-notes/ru/columns/card-games.html"/>
     <published>2026-11-12T00:00:00Z</published><updated>2026-11-12T00:00:00Z</updated>
     <summary>Проверили по коду сервера автомат для блэкджека и карточный стол. Колода собирается заново каждый раунд, подсчёт карт не помогает. Доля казино — около 0.8%.</summary>
-  </entry>
-  <entry>
-    <id>https://maco165.github.io/rust-patch-notes/ru/index.html</id><title>Обновление Rust 11.2026: Printed and Polished</title><link href="https://maco165.github.io/rust-patch-notes/ru/index.html"/>
-    <published>2026-11-05T00:00:00Z</published><updated>2026-11-05T00:00:00Z</updated>
-    <summary>Обновление Rust «Printed and Polished» (11.2026): 215 изменений — их число, главное, категории и различия настроек предметов.</summary>
   </entry>
 </feed>
