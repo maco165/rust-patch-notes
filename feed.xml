@@ -2,11 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ja">
   <id>https://maco165.github.io/rust-patch-notes/feed.xml</id><title>Rust Analysis</title>
   <link href="https://maco165.github.io/rust-patch-notes/"/><link rel="self" href="https://maco165.github.io/rust-patch-notes/feed.xml"/>
-  <updated>2026-12-04T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <updated>2026-12-07T00:00:00Z</updated><author><name>Rust Analysis</name></author>
   <entry>
     <id>https://maco165.github.io/rust-patch-notes/</id><title>Rust 2026 年 12 月のアップデート「Skin Deep」のまとめ</title><link href="https://maco165.github.io/rust-patch-notes/"/>
     <published>2026-12-04T00:00:00Z</published><updated>2026-12-04T00:00:00Z</updated>
     <summary>ゲーム Rust の 2026 年 12 月のアップデート「Skin Deep」の変更点 109 件を日本語でまとめたページ。要点、ジャンル別の件数、全件の一覧。</summary>
+  </entry>
+  <entry>
+    <id>https://maco165.github.io/rust-patch-notes/columns/farming.html</id><title>Rust 最適農法：これが正解、理由はコードにある</title><link href="https://maco165.github.io/rust-patch-notes/columns/farming.html"/>
+    <published>2026-12-07T00:00:00Z</published><updated>2026-12-07T00:00:00Z</updated>
+    <summary>植物の育ち方を、サーバー本体のコードとデータ (2026-12-04 の版) から読みました。光・水・地面・温度の最適値、遺伝子は GGGYYY、クローンと収穫のタイミング、電気配線とタイマーまで、理由をコードで示します。</summary>
   </entry>
   <entry>
     <id>https://maco165.github.io/rust-patch-notes/columns/buff-ranking.html</id><title>お茶とパイの最強の組み合わせ。1 杯ならミルキー、飲み直すなら熊肉パイと</title><link href="https://maco165.github.io/rust-patch-notes/columns/buff-ranking.html"/>
