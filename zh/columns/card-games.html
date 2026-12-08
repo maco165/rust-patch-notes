@@ -40,7 +40,32 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;600&display=swap&family=Noto+Sans+SC:wght@400;600">
 <style>html:lang(zh){--font-sans:"Noto Sans SC","IBM Plex Sans JP",system-ui,sans-serif;--font-display:"Big Shoulders Display","Noto Sans SC",sans-serif}</style>
 <link rel="stylesheet" href="../../assets/style.css">
-</head><body>
+<style>
+.ra-prose h2[id]{scroll-margin-top:calc(var(--q-head,64px) + 16px)}
+.q-inline{margin:0;max-width:none!important;border:var(--rule) solid var(--line);border-radius:var(--radius-sm);background:var(--plate-raised);padding:0 var(--space-4)}
+.q-inline summary{cursor:pointer;min-height:var(--control-h);display:flex;align-items:center;font-weight:600}
+.q-toc-l{list-style:none;margin:0;padding:0 0 var(--space-3)}
+.q-toc-l li{padding:0!important}
+.q-toc-l li::marker{content:none}
+.q-toc-l a{display:block;padding:4px 8px;font-size:14px;line-height:22px;color:var(--ink);text-decoration:none;border-radius:var(--radius-xs)}
+.q-toc-l a:hover{background:var(--plate-sunken)}
+.rail{position:fixed;top:50%;right:20px;z-index:3;transform:translateY(-50%);padding:10px 6px;background:var(--plate-raised);border:var(--rule) solid var(--line-strong);border-radius:var(--radius-sm)}
+.rail-list{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.rail-item{position:relative}
+.rail-item + .rail-item::before{content:"";position:absolute;top:-26px;left:50%;width:2px;height:38px;margin-left:-1px;background:linear-gradient(to bottom,var(--rust) calc(var(--fill,0) * 100%),var(--line) calc(var(--fill,0) * 100%))}
+.rail-link{position:relative;display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:var(--radius-xs)}
+.rail-link:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.rail-dot{position:relative;z-index:1;width:10px;height:10px;border:2px solid var(--line-strong);border-radius:var(--radius-xs);background:var(--plate-raised);transition:transform .2s,background .2s,border-color .2s}
+.is-passed .rail-dot{border-color:var(--rust);background:var(--rust)}
+.rail-link[aria-current] .rail-dot{transform:scale(1.4);border-color:var(--rust);background:var(--plate-raised);box-shadow:inset 0 0 0 2px var(--rust)}
+.rail-link:hover .rail-dot{border-color:var(--rust)}
+.rail-label{position:absolute;top:50%;right:calc(100% + 14px);padding:3px 10px;border:var(--rule) solid var(--rust);border-radius:var(--radius-xs);background:var(--plate-raised);color:var(--ink);font-size:14px;line-height:22px;white-space:nowrap;opacity:0;pointer-events:none;transform:translate(4px,-50%);transition:opacity .2s,transform .2s}
+.rail-link:hover .rail-label,.rail-link:focus-visible .rail-label{opacity:1;transform:translate(0,-50%)}
+@media (min-width:1440px){.rail-link[aria-current] .rail-label{opacity:1;transform:translate(0,-50%)}}
+@media (prefers-reduced-motion:reduce){.rail-dot,.rail-label{transition:none}}
+@media (max-width:1279px){.rail{display:none}}
+@media (min-width:1280px){.q-inline{display:none}}
+</style></head><body>
 <header class="ra-site">
   <a class="ra-site-name" href="../index.html"><b>Rust</b> Analysis</a>
   <nav class="ra-nav" aria-label="页面"><a href="../index.html"><i class="ra-ico ra-ico-month" aria-hidden="true"></i>本月</a><a href="../genres.html"><i class="ra-ico ra-ico-genres" aria-hidden="true"></i>类别</a><a href="../columns.html" aria-current="page"><i class="ra-ico ra-ico-columns" aria-hidden="true"></i>文章</a><a href="../tools.html"><i class="ra-ico ra-ico-tools" aria-hidden="true"></i>工具</a></nav>
@@ -66,7 +91,7 @@
 </ul>
 <p>21 点只要按规矩打，亏损速度比转盘（最好的下注方式是 −4%）慢得多。但平均来说仍然会亏。扑克没有庄家抽成，输赢只取决于你和其他玩家之间的胜负。</p>
 <p>本文讨论的是 Bandit Camp 等地的 21 点机台（类名 <code>BlackjackMachine</code>）和牌桌（<code>CardTable</code>，可玩的是德州扑克）。</p>
-<h2 class="ra-section">21 点是这样运作的</h2>
+<details class="q-inline"><summary>目录</summary><ol class="q-toc-l"><li><a href="#sec-1">21 点是这样运作的</a></li><li><a href="#sec-2">牌堆的洗法</a></li><li><a href="#sec-3">庄家优势</a></li><li><a href="#sec-4">行为相同的程序</a></li><li><a href="#sec-5">扑克（德州扑克）</a></li><li><a href="#sec-6">验证常见说法</a></li><li><a href="#sec-7">座位与洗法的偏差</a></li><li><a href="#sec-8">尚不清楚的地方</a></li><li><a href="#sec-9">调查方法</a></li><li><a href="#sec-10">出处</a></li></ol></details><h2 class="ra-section" id="sec-1">21 点是这样运作的</h2>
 <h3>一局的流程</h3>
 <ol class="ra-timeline" aria-label="21 点一局的流程">
 <li class="ra-timeline-hot" style="--w:14"><strong>生成牌堆</strong><span>瞬间</span><small>重新排好 10 副 520 张并洗牌。在下注之前</small></li>
@@ -88,7 +113,7 @@
 <div><p class="ra-uses-head ra-uses-no">用不到的</p><ul><li>之前各局的牌和结果</li><li>时间、局数</li><li>服务器人数</li><li>下注金额</li><li>下注者、其输赢记录</li><li>机台至今已赔出的金额</li></ul></div>
 </div>
 <p>下注的 Scrap 在一局结束时消失，返还的部分是新生成的。机台并不持有“攒下来的钱”，所以根本不存在“差不多该吐钱了”这种状态。</p>
-<h2 class="ra-section">牌堆的洗法</h2>
+<h2 class="ra-section" id="sec-2">牌堆的洗法</h2>
 <p>洗牌代码调用的随机数只有 .NET 自带的 <code>System.Security.Cryptography.RandomNumberGenerator.GetInt32</code>。这是操作系统的加密用随机数，没有种子，也不带任何游戏内的状态。它和转盘使用的 Unity 随机数是两回事。</p>
 <p>用文字描述洗牌方式，就是下面这样。</p>
 <pre class="ra-code">生成新牌堆时：
@@ -104,7 +129,7 @@
 <p>洗牌后，最上面的牌从“原本在最上面的梅花 A”以外的所有牌中等概率选出。第 2 张从“原本在第 2 位的梅花 K”以外的牌中选出，依此类推。也就是说，<strong>发出的第 1 张牌唯独不会是那张梅花 A。</strong></p>
 <div class="ra-delta-wrap"><table class="ra-delta ra-prose-table"><thead><tr><th scope="col">牌堆</th><th scope="col">第 1 张是 A 的概率</th><th scope="col">均匀洗牌时</th></tr></thead><tbody><tr><td>21 点（520 张）</td><td>39/519 = 7.51%</td><td>40/520 = 7.69%</td></tr><tr><td>扑克（52 张）</td><td>3/51 = 5.88%</td><td>4/52 = 7.69%</td></tr></tbody></table></div>
 <p>偏差只有 1 张牌的份量。我们计算出它会让 21 点的庄家优势增加约 0.1 个百分点（见后文）。由于牌堆每局重新生成，偏差不会跨局累积。</p>
-<h2 class="ra-section">庄家优势</h2>
+<h2 class="ra-section" id="sec-3">庄家优势</h2>
 <h3>每下注 100 Scrap 平均亏损的量</h3>
 <ol class="ra-gbars ra-loss" style="--max:16" aria-label="每下注 100 Scrap 平均亏损的量"><li><span class="ra-gbar"><span></span><span class="ra-gbar-name">基本策略</span><span class="ra-gbar-track"><span class="ra-gbar-fill" style="--v:0.8"></span></span><span class="ra-gbar-n">−0.8</span></span></li><li><span class="ra-gbar"><span></span><span class="ra-gbar-name">转盘（1、3、5）</span><span class="ra-gbar-track"><span class="ra-gbar-fill" style="--v:4"></span></span><span class="ra-gbar-n">−4</span></span></li><li><span class="ra-gbar"><span></span><span class="ra-gbar-name">照庄家的方式要牌</span><span class="ra-gbar-track"><span class="ra-gbar-fill" style="--v:5.9"></span></span><span class="ra-gbar-n">−5.9</span></span></li><li><span class="ra-gbar"><span></span><span class="ra-gbar-name">12 点及以上必停</span><span class="ra-gbar-track"><span class="ra-gbar-fill" style="--v:6"></span></span><span class="ra-gbar-n">−6.0</span></span></li><li><span class="ra-gbar"><span></span><span class="ra-gbar-name">保险</span><span class="ra-gbar-track"><span class="ra-gbar-fill" style="--v:7.9"></span></span><span class="ra-gbar-n">−7.9</span></span></li><li><span class="ra-gbar"><span></span><span class="ra-gbar-name">转盘（20）</span><span class="ra-gbar-track"><span class="ra-gbar-fill" style="--v:16"></span></span><span class="ra-gbar-n">−16</span></span></li></ol>
 <p>21 点的数字是用后文介绍的自制程序得出的<strong>估算</strong>。转盘的数字取自专栏《Big Wheel 转盘有必胜规律吗？》。</p>
@@ -117,7 +142,7 @@
 <div class="ra-delta-wrap"><table class="ra-delta ra-prose-table ra-prose-short"><thead><tr><th scope="col">自己的手牌（A 算作 11）</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">A</th></tr></thead><tbody><tr><td>13～17</td><td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td>H</td></tr><tr><td>18</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>H</td><td>H</td><td>H</td></tr><tr><td>19 及以上</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td></tr></tbody></table></div>
 <div class="ra-delta-wrap"><table class="ra-delta ra-prose-table ra-prose-short"><thead><tr><th scope="col">对子</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">A</th></tr></thead><tbody><tr><td>2、3、7</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>H</td><td>H</td><td>H</td><td>H</td></tr><tr><td>4</td><td>H</td><td>H</td><td>H</td><td>P</td><td>P</td><td>H</td><td>H</td><td>H</td><td>H</td><td>H</td></tr><tr><td>5</td><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td><td>D</td><td>H</td><td>H</td></tr><tr><td>6</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>H</td><td>H</td><td>H</td><td>H</td><td>H</td></tr><tr><td>8</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>H</td><td>H</td></tr><tr><td>9</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>S</td><td>P</td><td>P</td><td>S</td><td>S</td></tr><tr><td>10、人头牌</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td><td>S</td></tr><tr><td>A</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td><td>P</td></tr></tbody></table></div>
 <p>和常见的策略表相比有 2 处不同。一是<strong>含 A 的手牌不能加倍</strong>，所以 A 算作 11 的那几行只有 H 或 S。二是<strong>庄家明牌为 10 或 A 时</strong>。这台机器直到最后才检查庄家是否为 2 张牌 21 点，追加的赌注可能会一起输掉。因此即使是 11 也不加倍，一对 8 也不分牌。</p>
-<h2 class="ra-section">行为相同的程序</h2>
+<h2 class="ra-section" id="sec-4">行为相同的程序</h2>
 <p>这是我们根据读懂的规则，自己从零写的程序。没有抄游戏代码。牌堆、庄家要牌方式和赔付的部分就是下面这些。</p>
 <pre class="ra-code ra-code-src">DECKS = 10
 VALUES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11]  # 一种花色。2～K，最后是 A（11）
@@ -165,7 +190,7 @@ def settle(cards, bet, dealer):
 <p>21 点每局的波动很大，即使 100 万局也还留有 ±0.1 个百分点的幅度。综合计算和模拟，我们认为<strong>庄家优势约为 0.8%（0.7～0.9%）</strong>。</p>
 <p>2 张牌 21 点出现的比例是 4.69%。比均匀洗牌时的 4.74% 略低，这就是“第 1 张牌唯独不会是那张 A”带来的差异。</p>
 <p>完整程序放在 <a class="ra-link" href="card-games.py">card-games.py</a>。运行 <code>python3 card-games.py</code> 会得到相同的数字（大约需要 1 分钟）。</p>
-<h2 class="ra-section">扑克（德州扑克）</h2>
+<h2 class="ra-section" id="sec-5">扑克（德州扑克）</h2>
 <ul class="ra-facts">
 <li><span class="ra-facts-n">52 张</span><span class="ra-facts-l">牌堆为 1 副。每手牌重新生成</span></li>
 <li><span class="ra-facts-n">5 / 10</span><span class="ra-facts-l">盲注。没有前注</span></li>
@@ -181,7 +206,7 @@ def settle(cards, bet, dealer):
 <div class="ra-delta-wrap"><table class="ra-delta ra-prose-table"><thead><tr><th scope="col">项目</th><th scope="col">牌桌的规则</th></tr></thead><tbody><tr><td>人数</td><td>2 人起。牌桌有 2、3、4、6 座 4 种</td></tr><tr><td>盲注</td><td>庄位的下一位下 5，再下一位下 10（2 人时由庄位下 5）。庄位每手牌向旁边移动一位</td></tr><tr><td>买入</td><td>在座位的储物格放 100～1,000 Scrap。不足 10 时从下一手起被排除</td></tr><tr><td>最小加注</td><td>10 及以上（不能小于上一次的加注幅度）</td></tr><tr><td>超时</td><td>30 秒自动弃牌。4 分钟没有任何操作会被请离座位</td></tr><tr><td>牌型判定</td><td>用 2 张底牌和 5 张公共牌共 7 张比较。平手时平分底池</td></tr><tr><td>庄家抽成（抽水）</td><td><strong>没有</strong></td></tr></tbody></table></div>
 <p>赔付代码按下注额从少到多的层级，依次把底池交给赢家，最后检查“底池应该已经空了”。不存在机台抽走任何东西的代码。<strong>下注的 Scrap 会全额回到某位玩家手里。</strong></p>
 <p>所以，扑克没有“相对于庄家的平均返还”。把桌上所有人的盈亏加起来，总是 0。能不能赢，只取决于你是否比对手打得好。</p>
-<h2 class="ra-section">验证常见说法</h2>
+<h2 class="ra-section" id="sec-6">验证常见说法</h2>
 <div class="ra-myth"><p class="ra-myth-q">“记住出过的牌，就能在有利时下大注”</p><p class="ra-myth-a"><span class="ra-verdict">不成立</span>算牌只在用过的牌不回到牌堆、直接进入下一局的情况下才有效。这台机器每局都重新生成 520 张，所以记下的信息无法带到下一局。牌堆在下注前就已生成，因此也不可能先看到这一局的牌再下注。</p></div>
 <div class="ra-myth"><p class="ra-myth-q">“连输了好几把。机台在攒钱，差不多该赢了”</p><p class="ra-myth-a"><span class="ra-verdict">不成立</span>机台既不记得赔出了多少，也不记得收进了多少。下注的 Scrap 在一局结束时消失，返还的部分是新生成的。局与局之间带过去的只有座位和玩家手上的 Scrap。</p></div>
 <div class="ra-myth"><p class="ra-myth-q">“下大注就会来烂牌”</p><p class="ra-myth-a"><span class="ra-verdict">没有关系</span>在接受下注之前，牌堆就已经洗好了。洗牌和发牌的代码都没有查看下注金额或下注者的地方。</p></div>
@@ -192,7 +217,7 @@ def settle(cards, bet, dealer):
 <div class="ra-myth"><p class="ra-myth-q">“输了就加倍再下，最后一定能赢”</p><p class="ra-myth-a"><span class="ra-verdict">平均不变</span>每局的结果与之前各局无关，所以下注金额的顺序不会改变平均结果。上限是 500，所以即使从 5 开始，连输 7 局后，下一次的加倍（640）就已经下不了了。</p></div>
 <div class="ra-myth"><p class="ra-myth-q">“坐的座位不同，来的牌就不同”</p><p class="ra-myth-a"><span class="ra-verdict">只差 1 张牌的份量</span>牌按座位编号顺序发出，而洗法有上面提到的 1 张牌的偏差。下一节会加以验证。差距并没有大到能左右胜负。</p></div>
 <div class="ra-myth"><p class="ra-myth-q">“扑克的牌桌会让大牌互相碰撞来制造气氛”</p><p class="ra-myth-a"><span class="ra-verdict">没有这样做</span>只是把 52 张洗好再从上面发而已。不存在选择给谁发什么牌的代码。牌桌本身没有抽成，也就没有制造气氛的理由。</p></div>
-<h2 class="ra-section">座位与洗法的偏差</h2>
+<h2 class="ra-section" id="sec-7">座位与洗法的偏差</h2>
 <p>不论庄位在哪里，牌总是从编号最小的座位开始发。洗法的偏差（第 1 张牌不会是梅花 A）会直接体现在这个座位上。</p>
 <p>我们统计了 2 人玩扑克时，每个座位拿到梅花 A 的比例，共 100 万手。</p>
 <ol class="ra-gbars ra-plain" style="--max:4" aria-label="2 人扑克中，每个座位拿到梅花 A 的比例"><li><span class="ra-gbar"><span></span><span class="ra-gbar-name">先发牌的座位（这台机器的洗法）</span><span class="ra-gbar-track"><span class="ra-gbar-fill" style="--v:1.97"></span></span><span class="ra-gbar-n">1.97%</span></span></li><li><span class="ra-gbar"><span></span><span class="ra-gbar-name">后发牌的座位（这台机器的洗法）</span><span class="ra-gbar-track"><span class="ra-gbar-fill" style="--v:3.91"></span></span><span class="ra-gbar-n">3.91%</span></span></li><li><span class="ra-gbar"><span></span><span class="ra-gbar-name">两个座位（均匀洗牌时）</span><span class="ra-gbar-track"><span class="ra-gbar-fill" style="--v:3.85"></span></span><span class="ra-gbar-n">3.85%</span></span></li></ol>
@@ -200,12 +225,18 @@ def settle(cards, bet, dealer):
 <p>那么这会影响胜负吗？几乎没有影响。</p>
 <ul><li><strong>扑克：</strong> 假设所有人都不弃牌、打到最后，模拟 100 万次，2 人时底池的分配看不出差别（49.97% 和 50.03%，误差 ±0.05）。6 人时，第一个座位为 16.57%，只比均分的 16.67% 低约 0.1 个百分点（误差 ±0.04）。</li><li><strong>21 点：</strong> 这是 520 张中的 1 张，所以影响更小。我们计算出 1 人入座时，庄家优势增加 0.09 个百分点。3 人入座时，编号最小的座位增加 0.15 个百分点，其他座位增加 0.03～0.04 个百分点。这些都只是计算出的数字，没有做 3 人入座的模拟。3 人的数字是用与本文程序不同的一次性程序得出的。</li></ul>
 <p>差距并没有大到可以说“这个座位赢不了”。我们只是把“读代码可知存在 1 张牌的偏差”作为事实记录下来。</p>
-<h2 class="ra-section">尚不清楚的地方</h2>
+<h2 class="ra-section" id="sec-8">尚不清楚的地方</h2>
 <ul><li><strong>编号最小的座位在哪个位置。</strong> 我们没有确认牌桌上哪个座位是 0 号。</li><li><strong>牌型判定的内部实现。</strong> 比较牌型的部分交给了一个与常见公开评估器形式相同的组件。我们没有读到它的内部。</li><li><strong>3 人及以上的全下。</strong> 筹码较少的玩家全下并获胜时，边池是否按通常规则分配。读代码看，有些地方的分配方式可能与通常不同。我们没有实际玩来确认。</li><li><strong>庄家优势的精确数位。</strong> 约 0.8% 是自制程序得出的估算。计算是把牌堆视为无限的近似，模拟有 ±0.05～0.1 个百分点的误差。</li><li><strong>本文的适用范围。</strong> 2026-11-07 版本的 PC 版服务器，赌注上限为默认的 500 的情况。上限可以按服务器更改，规则也可能在今后的更新中改变。</li></ul>
-<h2 class="ra-section">调查方法</h2>
+<h2 class="ra-section" id="sec-9">调查方法</h2>
 <p>我们阅读了服务器本体的代码（21 点和扑克相关类的中间代码），并从数据文件中读取了机台和牌桌的设置值。没有启动服务器。牌堆张数、庄家的要牌方式、赔付倍率、下注范围、盲注和时间，全都是读到的值。</p>
 <p>庄家优势、基本策略表和各座位的比例，是用我们把读到的规则重新写成的程序计算和模拟得出的。到拿到梅花 A 的比例为止，都可以由 <a class="ra-link" href="card-games.py">card-games.py</a> 得出。扑克的底池分配和 21 点 3 人时各座位的差异，是用另一个一次性程序得出的。</p>
-<p>这些并不是在游戏里实际玩并统计的结果，而是对“代码就是这样写的”的确认。</p><h2 class="ra-section">出处</h2><ul><li><a class="ra-link" href="https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.randomnumbergenerator.getint32" rel="noopener">.NET documentation, RandomNumberGenerator.GetInt32</a></li><li><a class="ra-link" href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle" rel="noopener">Wikipedia, Fisher–Yates shuffle (section on Sattolo&#x27;s algorithm)</a></li></ul><div class="ra-col-share"><span class="ra-col-share-h">分享这篇文章</span><a class="ra-button" href="https://twitter.com/intent/tweet?text=21%20%E7%82%B9%E5%92%8C%E6%89%91%E5%85%8B%EF%BC%8C%E9%9D%A0%E7%AE%97%E7%89%8C%E8%83%BD%E8%B5%A2%E5%90%97%EF%BC%9F&amp;url=https%3A//maco165.github.io/rust-patch-notes/zh/columns/card-games.html&amp;via=maco165_rust" rel="noopener" target="_blank">X</a><a class="ra-button" href="https://www.reddit.com/submit?url=https%3A//maco165.github.io/rust-patch-notes/zh/columns/card-games.html&amp;title=21%20%E7%82%B9%E5%92%8C%E6%89%91%E5%85%8B%EF%BC%8C%E9%9D%A0%E7%AE%97%E7%89%8C%E8%83%BD%E8%B5%A2%E5%90%97%EF%BC%9F" rel="noopener" target="_blank">Reddit</a><button type="button" class="ra-button" data-copy="https://maco165.github.io/rust-patch-notes/zh/columns/card-games.html">复制链接</button><span class="ra-col-share-msg" role="status"></span></div></article></main>
+<p>这些并不是在游戏里实际玩并统计的结果，而是对“代码就是这样写的”的确认。</p><h2 class="ra-section" id="sec-10">出处</h2><ul><li><a class="ra-link" href="https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.randomnumbergenerator.getint32" rel="noopener">.NET documentation, RandomNumberGenerator.GetInt32</a></li><li><a class="ra-link" href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle" rel="noopener">Wikipedia, Fisher–Yates shuffle (section on Sattolo&#x27;s algorithm)</a></li></ul><div class="ra-col-share"><span class="ra-col-share-h">分享这篇文章</span><a class="ra-button" href="https://twitter.com/intent/tweet?text=21%20%E7%82%B9%E5%92%8C%E6%89%91%E5%85%8B%EF%BC%8C%E9%9D%A0%E7%AE%97%E7%89%8C%E8%83%BD%E8%B5%A2%E5%90%97%EF%BC%9F&amp;url=https%3A//maco165.github.io/rust-patch-notes/zh/columns/card-games.html&amp;via=maco165_rust" rel="noopener" target="_blank">X</a><a class="ra-button" href="https://www.reddit.com/submit?url=https%3A//maco165.github.io/rust-patch-notes/zh/columns/card-games.html&amp;title=21%20%E7%82%B9%E5%92%8C%E6%89%91%E5%85%8B%EF%BC%8C%E9%9D%A0%E7%AE%97%E7%89%8C%E8%83%BD%E8%B5%A2%E5%90%97%EF%BC%9F" rel="noopener" target="_blank">Reddit</a><button type="button" class="ra-button" data-copy="https://maco165.github.io/rust-patch-notes/zh/columns/card-games.html">复制链接</button><span class="ra-col-share-msg" role="status"></span></div></article></main><nav class="rail" aria-label="本文的各节"><ol class="rail-list"><li class="rail-item"><a class="rail-link" href="#sec-1" data-target="sec-1"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">21 点是这样运作的</span></a></li><li class="rail-item"><a class="rail-link" href="#sec-2" data-target="sec-2"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">牌堆的洗法</span></a></li><li class="rail-item"><a class="rail-link" href="#sec-3" data-target="sec-3"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">庄家优势</span></a></li><li class="rail-item"><a class="rail-link" href="#sec-4" data-target="sec-4"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">行为相同的程序</span></a></li><li class="rail-item"><a class="rail-link" href="#sec-5" data-target="sec-5"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">扑克（德州扑克）</span></a></li><li class="rail-item"><a class="rail-link" href="#sec-6" data-target="sec-6"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">验证常见说法</span></a></li><li class="rail-item"><a class="rail-link" href="#sec-7" data-target="sec-7"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">座位与洗法的偏差</span></a></li><li class="rail-item"><a class="rail-link" href="#sec-8" data-target="sec-8"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">尚不清楚的地方</span></a></li><li class="rail-item"><a class="rail-link" href="#sec-9" data-target="sec-9"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">调查方法</span></a></li><li class="rail-item"><a class="rail-link" href="#sec-10" data-target="sec-10"><span class="rail-dot" aria-hidden="true"></span><span class="rail-label">出处</span></a></li></ol></nav>
 <footer class="ra-foot"><p>本站为个人分析制作的非官方网站，与 Facepunch Studios 无关。数值读取自游戏服务器的数据与代码，不保证准确。</p>
 <p>部分图标来自 <a class="ra-link" href="https://lucide.dev/" rel="noopener">Lucide</a> (ISC License)。</p></footer>
-<script>(()=>{const m=document.querySelector('details.ra-site-lang');document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-lang]');if(a)try{localStorage.setItem('ra-lang',a.dataset.lang)}catch(_){}if(m&&m.open&&!m.contains(e.target))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script><script>document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;const m=b.parentElement.querySelector('.ra-col-share-msg');try{await navigator.clipboard.writeText(b.dataset.copy);m.textContent='已复制链接。'}catch(_){m.textContent='无法复制。可以直接使用地址栏中的 URL。'}})</script></body></html>
+<script>(()=>{const m=document.querySelector('details.ra-site-lang');document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-lang]');if(a)try{localStorage.setItem('ra-lang',a.dataset.lang)}catch(_){}if(m&&m.open&&!m.contains(e.target))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m&&m.open){m.open=false;m.querySelector('summary').focus()}})})()</script><script>document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-copy]');if(!b)return;const m=b.parentElement.querySelector('.ra-col-share-msg');try{await navigator.clipboard.writeText(b.dataset.copy);m.textContent='已复制链接。'}catch(_){m.textContent='无法复制。可以直接使用地址栏中的 URL。'}})</script><script>(()=>{const hd=document.querySelector('.ra-site');const setH=()=>document.documentElement.style.setProperty('--q-head',(hd?hd.offsetHeight:0)+'px');setH();addEventListener('resize',setH);
+document.querySelectorAll('.q-inline a').forEach(a=>a.addEventListener('click',()=>{a.closest('details').open=false}));
+const links=[...document.querySelectorAll('.rail-link')],items=links.map(a=>a.closest('.rail-item')),targets=links.map(a=>document.getElementById(a.dataset.target));if(!links.length||targets.some(t=>!t))return;
+let cur=-1;const pick=()=>{const line=innerHeight*0.4;let i=-1;targets.forEach((t,k)=>{if(t.getBoundingClientRect().top<=line)i=k});const end=scrollY+innerHeight>=document.documentElement.scrollHeight-2;return end?targets.length-1:i};
+const fill=()=>{const line=innerHeight*0.4,end=scrollY+innerHeight>=document.documentElement.scrollHeight-2;for(let k=1;k<targets.length;k++){const a=targets[k-1].getBoundingClientRect().top,b=targets[k].getBoundingClientRect().top;let f=end?1:(line-a)/Math.max(1,b-a);f=Math.min(1,Math.max(0,f));items[k].style.setProperty('--fill',f.toFixed(3))}};
+const upd=()=>{fill();const i=pick();if(i===cur)return;cur=i;links.forEach((a,k)=>{if(k===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');items[k].classList.toggle('is-passed',i>=0&&k<=i)})};
+let q=false;const on=()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;upd()})};addEventListener('scroll',on,{passive:true});addEventListener('resize',on);upd();})();</script></body></html>
