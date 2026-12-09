@@ -2,7 +2,17 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko">
   <id>https://maco165.github.io/rust-patch-notes/ko/feed.xml</id><title>Rust Analysis</title>
   <link href="https://maco165.github.io/rust-patch-notes/ko/"/><link rel="self" href="https://maco165.github.io/rust-patch-notes/ko/feed.xml"/>
-  <updated>2026-12-04T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <updated>2026-12-07T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <entry>
+    <id>https://maco165.github.io/rust-patch-notes/ko/columns/scrap-farming.html</id><title>모뉴먼트 Scrap: 1바퀴는 Launch Site, 30분마다 Ferry Terminal</title><link href="https://maco165.github.io/rust-patch-notes/ko/columns/scrap-farming.html"/>
+    <published>2026-12-07T00:00:00Z</published><updated>2026-12-07T00:00:00Z</updated>
+    <summary>모뉴먼트 상자에 반드시 들어 있는 Scrap을 서버의 처리와 데이터 (2026-12-04 버전)로 셌습니다. 상자 수, 리스폰 간격, 카드 방 리셋, Keycard와 Crude Oil을 얻는 곳도 정리합니다. 내용물을 재활용한 경우의 양도 참고로 싣습니다.</summary>
+  </entry>
+  <entry>
+    <id>https://maco165.github.io/rust-patch-notes/ko/columns/farming.html</id><title>Rust 최적 농사법: 이것이 정답, 이유는 코드에 있다</title><link href="https://maco165.github.io/rust-patch-notes/ko/columns/farming.html"/>
+    <published>2026-12-07T00:00:00Z</published><updated>2026-12-07T00:00:00Z</updated>
+    <summary>식물이 자라는 방식을 서버 본체의 코드와 데이터 (2026-12-04 버전)에서 읽었습니다. 빛, 물, 토양, 온도의 최적값, 유전자는 GGGGYY (Berry, Pumpkin은 GGGGGY), 클론과 수확 타이밍, 전기 배선과 Timer까지 이유를 코드로 보여 줍니다.</summary>
+  </entry>
   <entry>
     <id>https://maco165.github.io/rust-patch-notes/ko/index.html</id><title>Rust 2026년 12월 업데이트 &#x27;Skin Deep&#x27; 정리</title><link href="https://maco165.github.io/rust-patch-notes/ko/index.html"/>
     <published>2026-12-04T00:00:00Z</published><updated>2026-12-04T00:00:00Z</updated>
