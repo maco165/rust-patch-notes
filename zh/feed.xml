@@ -2,7 +2,17 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hans">
   <id>https://maco165.github.io/rust-patch-notes/zh/feed.xml</id><title>Rust Analysis</title>
   <link href="https://maco165.github.io/rust-patch-notes/zh/"/><link rel="self" href="https://maco165.github.io/rust-patch-notes/zh/feed.xml"/>
-  <updated>2026-12-04T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <updated>2026-12-07T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <entry>
+    <id>https://maco165.github.io/rust-patch-notes/zh/columns/scrap-farming.html</id><title>遗迹的 Scrap 效率：跑一圈选火箭发射场，每 30 分钟刷一次选渡轮码头和卫星天线</title><link href="https://maco165.github.io/rust-patch-notes/zh/columns/scrap-farming.html"/>
+    <published>2026-12-07T00:00:00Z</published><updated>2026-12-07T00:00:00Z</updated>
+    <summary>根据服务器的处理代码和数据（2026-12-04 版），统计遗迹箱子里必定有的 Scrap。同时整理箱子数量、重刷间隔、刷卡房的重置，以及钥匙卡和 Crude Oil 的获取地点。箱内物品回收后的量也附上作参考。</summary>
+  </entry>
+  <entry>
+    <id>https://maco165.github.io/rust-patch-notes/zh/columns/farming.html</id><title>Rust 最佳种植法：答案在这里，理由就在代码里</title><link href="https://maco165.github.io/rust-patch-notes/zh/columns/farming.html"/>
+    <published>2026-12-07T00:00:00Z</published><updated>2026-12-07T00:00:00Z</updated>
+    <summary>根据服务器版本的代码和数据（2026-12-04 版）解读植物的生长方式。光照、水分、土壤、温度的最佳值，基因选 GGGGYY（Berry、Pumpkin 为 GGGGGY），克隆与收获的时机，以及电路和 Timer，都用代码说明理由。</summary>
+  </entry>
   <entry>
     <id>https://maco165.github.io/rust-patch-notes/zh/index.html</id><title>Rust 2026 年 12 月更新“Skin Deep”汇总</title><link href="https://maco165.github.io/rust-patch-notes/zh/index.html"/>
     <published>2026-12-04T00:00:00Z</published><updated>2026-12-04T00:00:00Z</updated>

@@ -7,7 +7,7 @@
   <url><loc>https://maco165.github.io/rust-patch-notes/diffs.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/items.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/spec.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://maco165.github.io/rust-patch-notes/columns.html</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://maco165.github.io/rust-patch-notes/columns.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/tools.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/columns/scrap-farming.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/columns/farming.html</loc><lastmod>2026-12-07</lastmod></url>
@@ -53,25 +53,33 @@
   <url><loc>https://maco165.github.io/rust-patch-notes/ru/tools/gene.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/ru/tools/buff.html</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/ru/tools/ttk.html</loc><lastmod>2026-12-02</lastmod></url>
-  <url><loc>https://maco165.github.io/rust-patch-notes/en/columns.html</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://maco165.github.io/rust-patch-notes/en/columns.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://maco165.github.io/rust-patch-notes/en/columns/scrap-farming.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://maco165.github.io/rust-patch-notes/en/columns/farming.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/en/columns/buff-ranking.html</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/en/columns/wheel-myths.html</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/en/columns/slot-machine.html</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/en/columns/loot-containers.html</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/en/columns/card-games.html</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://maco165.github.io/rust-patch-notes/zh/columns.html</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://maco165.github.io/rust-patch-notes/zh/columns.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://maco165.github.io/rust-patch-notes/zh/columns/scrap-farming.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://maco165.github.io/rust-patch-notes/zh/columns/farming.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/zh/columns/buff-ranking.html</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/zh/columns/wheel-myths.html</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/zh/columns/slot-machine.html</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/zh/columns/loot-containers.html</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/zh/columns/card-games.html</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://maco165.github.io/rust-patch-notes/ko/columns.html</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://maco165.github.io/rust-patch-notes/ko/columns.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://maco165.github.io/rust-patch-notes/ko/columns/scrap-farming.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://maco165.github.io/rust-patch-notes/ko/columns/farming.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/ko/columns/buff-ranking.html</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/ko/columns/wheel-myths.html</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/ko/columns/slot-machine.html</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/ko/columns/loot-containers.html</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/ko/columns/card-games.html</loc><lastmod>2026-11-12</lastmod></url>
-  <url><loc>https://maco165.github.io/rust-patch-notes/ru/columns.html</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://maco165.github.io/rust-patch-notes/ru/columns.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://maco165.github.io/rust-patch-notes/ru/columns/scrap-farming.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://maco165.github.io/rust-patch-notes/ru/columns/farming.html</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/ru/columns/buff-ranking.html</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/ru/columns/wheel-myths.html</loc><lastmod>2026-11-12</lastmod></url>
   <url><loc>https://maco165.github.io/rust-patch-notes/ru/columns/slot-machine.html</loc><lastmod>2026-11-12</lastmod></url>

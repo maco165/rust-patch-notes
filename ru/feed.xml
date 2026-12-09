@@ -2,7 +2,17 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ru">
   <id>https://maco165.github.io/rust-patch-notes/ru/feed.xml</id><title>Rust Analysis</title>
   <link href="https://maco165.github.io/rust-patch-notes/ru/"/><link rel="self" href="https://maco165.github.io/rust-patch-notes/ru/feed.xml"/>
-  <updated>2026-12-04T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <updated>2026-12-07T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <entry>
+    <id>https://maco165.github.io/rust-patch-notes/ru/columns/scrap-farming.html</id><title>Scrap монументов: круг - Launch Site, 30 мин - Ferry</title><link href="https://maco165.github.io/rust-patch-notes/ru/columns/scrap-farming.html"/>
+    <published>2026-12-07T00:00:00Z</published><updated>2026-12-07T00:00:00Z</updated>
+    <summary>Посчитали гарантированный Scrap в ящиках монументов по коду и данным сервера (2026-12-04): ящики, респавн, комнаты с картами, ключ-карты и Crude Oil.</summary>
+  </entry>
+  <entry>
+    <id>https://maco165.github.io/rust-patch-notes/ru/columns/farming.html</id><title>Оптимальное фермерство в Rust: ответ в коде</title><link href="https://maco165.github.io/rust-patch-notes/ru/columns/farming.html"/>
+    <published>2026-12-07T00:00:00Z</published><updated>2026-12-07T00:00:00Z</updated>
+    <summary>Рост растений по коду и данным сервера (сборка 2026-12-04): оптимум света, воды, почвы и температуры, гены GGGGYY, клоны, сбор урожая и электрика.</summary>
+  </entry>
   <entry>
     <id>https://maco165.github.io/rust-patch-notes/ru/index.html</id><title>Обновление Rust 12.2026: Skin Deep</title><link href="https://maco165.github.io/rust-patch-notes/ru/index.html"/>
     <published>2026-12-04T00:00:00Z</published><updated>2026-12-04T00:00:00Z</updated>

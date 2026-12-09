@@ -2,7 +2,17 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://maco165.github.io/rust-patch-notes/en/feed.xml</id><title>Rust Analysis</title>
   <link href="https://maco165.github.io/rust-patch-notes/en/"/><link rel="self" href="https://maco165.github.io/rust-patch-notes/en/feed.xml"/>
-  <updated>2026-12-04T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <updated>2026-12-07T00:00:00Z</updated><author><name>Rust Analysis</name></author>
+  <entry>
+    <id>https://maco165.github.io/rust-patch-notes/en/columns/scrap-farming.html</id><title>Monument scrap: Launch Site per run, Ferry per 30 min</title><link href="https://maco165.github.io/rust-patch-notes/en/columns/scrap-farming.html"/>
+    <published>2026-12-07T00:00:00Z</published><updated>2026-12-07T00:00:00Z</updated>
+    <summary>Scrap that monument crates always hold, counted from server code and data (2026-12-04), plus crate counts, respawn times, card rooms, keycards and Crude Oil.</summary>
+  </entry>
+  <entry>
+    <id>https://maco165.github.io/rust-patch-notes/en/columns/farming.html</id><title>Optimal farming in Rust: the answer is in the code</title><link href="https://maco165.github.io/rust-patch-notes/en/columns/farming.html"/>
+    <published>2026-12-07T00:00:00Z</published><updated>2026-12-07T00:00:00Z</updated>
+    <summary>How plants grow, read from the server code and data (2026-12-04): best light, water, ground and temperature, GGGGYY genes, cloning, harvest timing and wiring.</summary>
+  </entry>
   <entry>
     <id>https://maco165.github.io/rust-patch-notes/en/index.html</id><title>Rust 2026-12 update: Skin Deep</title><link href="https://maco165.github.io/rust-patch-notes/en/index.html"/>
     <published>2026-12-04T00:00:00Z</published><updated>2026-12-04T00:00:00Z</updated>
